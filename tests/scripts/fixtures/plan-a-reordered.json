@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-18T10:05:42Z",
+  "terraform_version": "1.17.3",
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "type": "azurerm_resource_group",
+      "address": "azurerm_resource_group.untouched",
+      "change": {
+        "after_unknown": {},
+        "before": { "name": "rg-same", "tags": { "refreshed": "true" } },
+        "after": { "name": "rg-same", "tags": { "refreshed": "true" } },
+        "actions": ["no-op"]
+      }
+    },
+    {
+      "address": "azurerm_resource_group.old",
+      "type": "azurerm_resource_group",
+      "change": {
+        "after": null,
+        "before": { "name": "rg-old" },
+        "actions": ["delete"],
+        "after_unknown": {}
+      }
+    },
+    {
+      "type": "azurerm_container_registry",
+      "address": "module.acr.azurerm_container_registry.this",
+      "change": {
+        "after_unknown": { "id": true },
+        "after": { "zone_redundancy_enabled": true },
+        "before": { "zone_redundancy_enabled": false },
+        "actions": ["delete", "create"]
+      }
+    },
+    {
+      "address": "module.aks.azurerm_kubernetes_cluster.this",
+      "type": "azurerm_kubernetes_cluster",
+      "change": {
+        "after": { "sku_tier": "Standard" },
+        "before": { "sku_tier": "Free" },
+        "actions": ["update"],
+        "after_unknown": {}
+      }
+    },
+    {
+      "type": "azurerm_subnet",
+      "address": "module.network.azurerm_subnet.this[\"snet-aks-nodes\"]",
+      "change": {
+        "after_unknown": { "id": true },
+        "after": { "address_prefixes": ["10.20.0.0/22"], "name": "snet-aks-nodes" },
+        "before": null,
+        "actions": ["create"]
+      }
+    }
+  ]
+}

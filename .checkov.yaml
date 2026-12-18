@@ -1,0 +1,13 @@
+# Checkov config. Every suppression in this repo is an inline
+# `#checkov:skip=<ID>:<reason>` next to the resource it applies to,
+# so the reason is reviewed together with the code. No global skip list.
+directory:
+  - modules
+  - envs
+framework:
+  - terraform
+download-external-modules: false
+skip-path:
+  - \.terraform
+compact: true
+quiet: true

@@ -1,0 +1,4 @@
+# Python-based dev tools, pinned. Dependabot keeps these current.
+checkov==3.4.15
+zizmor==1.33.1
+pre-commit==4.7.0
