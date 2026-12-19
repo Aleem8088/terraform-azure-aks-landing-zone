@@ -99,7 +99,7 @@ I have not done this, so treat it as the intended path rather than a tested one.
 
 | Check | Where | What it proves | What it does not prove |
 |---|---|---|---|
-| `terraform test` with `mock_provider "azurerm"`: 8 test files, 70+ `run` blocks | every module and both envs, locally and in CI | the module asks Azure for the right thing (for example `local_account_disabled = true`, prod `private_cluster_enabled = true`, CNI Overlay, spot taints, role assignments wired to the right principal) and that bad input fails with the intended validation error | that Azure accepts the request, quotas, API-side defaults, or anything at runtime |
+| `terraform test` with `mock_provider "azurerm"`: 8 test files, 65 `run` blocks | every module and both envs, locally and in CI | the module asks Azure for the right thing (for example `local_account_disabled = true`, prod `private_cluster_enabled = true`, CNI Overlay, spot taints, which role each identity gets on which scope) and that bad input fails with the intended validation error | that Azure accepts the request, quotas, API-side defaults, or anything at runtime |
 | `terraform validate` | every directory | config is valid against the real azurerm 5.16 provider schema | semantics |
 | tflint (terraform preset `all` + azurerm ruleset 0.33) | recursive | naming, documented variables/outputs, typed variables, invalid VM sizes and other azurerm-specific mistakes | |
 | checkov | modules + envs | no failed checks; each suppression is inline with a reason | |
@@ -109,7 +109,7 @@ I have not done this, so treat it as the intended path rather than a tested one.
 
 The env tests load `terraform.tfvars`, so they test the actual dev and prod configuration, not a separate fixture. For example, `envs/prod/tests/prod.tftest.hcl` asserts that prod is private, has no local accounts, runs Defender, keeps ACR and Key Vault off the public internet, and switches to `userDefinedRouting` when a hub firewall is configured.
 
-Test results come from my local runs (Windows 11, Terraform 1.17.3, azurerm 5.16.0, December 2026) and the `ci` workflow on every push.
+All 65 runs passed on my machine (Windows 11, Terraform 1.17.3, azurerm 5.16.0, 19 December 2026) and pass in the `ci` workflow on ubuntu-24.04 on every push.
 
 ## Design decisions and trade-offs
 
