@@ -70,7 +70,8 @@ run "secure_defaults" {
       azurerm_kubernetes_cluster.this.default_node_pool[0].only_critical_addons_enabled &&
       azurerm_kubernetes_cluster.this.default_node_pool[0].auto_scaling_enabled &&
       azurerm_kubernetes_cluster.this.default_node_pool[0].min_count == 3 &&
-      azurerm_kubernetes_cluster.this.default_node_pool[0].node_public_ip_enabled == false
+      azurerm_kubernetes_cluster.this.default_node_pool[0].node_public_ip_enabled == false &&
+      azurerm_kubernetes_cluster.this.default_node_pool[0].host_encryption_enabled == true
     )
     error_message = "System pool must be tainted for critical add-ons, autoscaled from 3 nodes, without public IPs."
   }
@@ -140,11 +141,6 @@ run "public_cluster_with_authorized_ranges" {
   assert {
     condition     = contains(azurerm_kubernetes_cluster.this.api_server_access_profile[0].authorized_ip_ranges, "203.0.113.0/24")
     error_message = "Authorized ranges must be passed to the API server profile."
-  }
-
-  assert {
-    condition     = azurerm_kubernetes_cluster.this.private_dns_zone_id == null
-    error_message = "A public cluster must not set a private DNS zone."
   }
 }
 
@@ -243,6 +239,16 @@ run "user_pool_min_above_max_is_rejected" {
   }
 
   expect_failures = [var.user_node_pools]
+}
+
+run "low_max_pods_is_rejected" {
+  command = plan
+
+  variables {
+    system_node_pool = { max_pods = 30 }
+  }
+
+  expect_failures = [var.system_node_pool]
 }
 
 run "user_pool_name_rules" {

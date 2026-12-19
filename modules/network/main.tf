@@ -11,6 +11,7 @@ locals {
 }
 
 resource "azurerm_virtual_network" "this" {
+  #checkov:skip=CKV_AZURE_183:Custom DNS is var.dns_servers. A standalone spoke has no resolver to point at, so Azure-provided DNS (which also resolves the linked privatelink zones) is the right default.
   name                = var.name
   location            = var.location
   resource_group_name = var.resource_group_name

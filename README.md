@@ -83,8 +83,9 @@ terraform -chdir=envs/prod test
 I have not done this, so treat it as the intended path rather than a tested one.
 
 1. Create the state storage: [docs/bootstrap-state.md](docs/bootstrap-state.md).
-2. Replace the placeholders in `envs/<env>/terraform.tfvars` (the all-zero admin group GUID, and in dev the `203.0.113.0/24` documentation range).
-3. `az login`, then:
+2. Register the host encryption feature once per subscription: `az feature register --namespace Microsoft.Compute --name EncryptionAtHost`.
+3. Replace the placeholders in `envs/<env>/terraform.tfvars` (the all-zero admin group GUID, and in dev the `203.0.113.0/24` documentation range).
+4. `az login`, then:
    ```bash
    cd envs/dev
    cp backend.hcl.example backend.hcl   # fill in from the bootstrap output
@@ -92,7 +93,7 @@ I have not done this, so treat it as the intended path rather than a tested one.
    terraform init -backend-config=backend.hcl
    terraform plan
    ```
-4. For CI, set up the OIDC identities and GitHub environments in [docs/ci-cd.md](docs/ci-cd.md).
+5. For CI, set up the OIDC identities and GitHub environments in [docs/ci-cd.md](docs/ci-cd.md).
 
 ## How it is tested
 
@@ -130,7 +131,7 @@ Test results come from my local runs (Windows 11, Terraform 1.17.3, azurerm 5.16
 - **No Azure Policy assignments.** The add-on is enabled, but which policies to assign (for example the AKS baseline initiatives) is left to the platform team.
 - **No VNet flow logs, no Azure Monitor Private Link Scope.** Log Analytics ingestion is over public endpoints with Entra auth.
 - **No in-cluster bootstrap.** Nothing installs ingress, cert-manager, GitOps (Flux/Argo CD) or the sample app's ServiceAccount. Terraform stops at the Azure resources.
-- **Host encryption is off by default** because it needs a subscription feature registration; switch it on per environment once that is done.
+- **Host encryption is on by default** and needs a one-time feature registration per subscription (`az feature register --namespace Microsoft.Compute --name EncryptionAtHost`). Without it the first apply fails; set `host_encryption_enabled = false` on the AKS module if you cannot register it.
 - **Cost figures are estimates** from list prices, not from a bill: [docs/cost.md](docs/cost.md).
 
 ## Repo layout

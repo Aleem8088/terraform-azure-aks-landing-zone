@@ -380,8 +380,8 @@ variable "system_node_pool" {
   }
 
   validation {
-    condition     = var.system_node_pool.max_pods >= 10 && var.system_node_pool.max_pods <= 250
-    error_message = "system_node_pool.max_pods must be between 10 and 250."
+    condition     = var.system_node_pool.max_pods >= 50 && var.system_node_pool.max_pods <= 250
+    error_message = "system_node_pool.max_pods must be between 50 and 250. Below 50, system pods and DaemonSets crowd out everything else."
   }
 
   validation {
@@ -429,6 +429,11 @@ variable "user_node_pools" {
   }
 
   validation {
+    condition     = alltrue([for p in var.user_node_pools : p.max_pods >= 50 && p.max_pods <= 250])
+    error_message = "User node pool max_pods must be between 50 and 250."
+  }
+
+  validation {
     condition     = alltrue([for p in var.user_node_pools : contains(["Regular", "Spot"], p.priority)])
     error_message = "priority must be Regular or Spot."
   }
@@ -459,9 +464,9 @@ variable "user_node_pools" {
 }
 
 variable "host_encryption_enabled" {
-  description = "Encrypt temp disks and OS/data disk caches at the host. Needs the Microsoft.Compute/EncryptionAtHost feature registered on the subscription."
+  description = "Encrypt temp disks (including ephemeral OS disks) and disk caches at the host. Needs the Microsoft.Compute/EncryptionAtHost feature registered on the subscription once: az feature register --namespace Microsoft.Compute --name EncryptionAtHost."
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "auto_scaler_profile" {

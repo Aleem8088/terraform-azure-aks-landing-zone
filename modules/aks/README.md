@@ -82,7 +82,7 @@ The control plane identity needs **Network Contributor** on the node subnet and 
 | control_plane_log_categories | AKS resource log categories to send to Log Analytics. Empty list disables the diagnostic setting. kube-audit is large; kube-audit-admin skips read-only calls. | `list(string)` | <pre>[<br/>  "kube-apiserver",<br/>  "kube-audit-admin",<br/>  "kube-controller-manager",<br/>  "kube-scheduler",<br/>  "cluster-autoscaler",<br/>  "guard"<br/>]</pre> | no |
 | defender_enabled | Enable the Microsoft Defender for Containers sensor. The Defender plan itself is billed per vCore at subscription level. | `bool` | `false` | no |
 | dns_service_ip | ClusterIP for CoreDNS. Must be inside service_cidr and not its first address. | `string` | `"172.16.0.10"` | no |
-| host_encryption_enabled | Encrypt temp disks and OS/data disk caches at the host. Needs the Microsoft.Compute/EncryptionAtHost feature registered on the subscription. | `bool` | `false` | no |
+| host_encryption_enabled | Encrypt temp disks (including ephemeral OS disks) and disk caches at the host. Needs the Microsoft.Compute/EncryptionAtHost feature registered on the subscription once: az feature register --namespace Microsoft.Compute --name EncryptionAtHost. | `bool` | `true` | no |
 | image_cleaner_enabled | Enable Image Cleaner (Eraser) to remove unused, vulnerable images from nodes. | `bool` | `true` | no |
 | keda_enabled | Enable the managed KEDA add-on for event-driven pod autoscaling. | `bool` | `false` | no |
 | key_vault_secrets_provider_enabled | Enable the Secrets Store CSI driver with the Azure Key Vault provider (rotation every 2 minutes). | `bool` | `true` | no |

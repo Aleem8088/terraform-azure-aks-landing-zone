@@ -15,6 +15,8 @@ locals {
 }
 
 resource "azurerm_kubernetes_cluster" "this" {
+  #checkov:skip=CKV_AZURE_168:max_pods comes from var.system_node_pool, whose validation enforces 50-250 (default 110); checkov cannot resolve object attributes.
+  #checkov:skip=CKV_AZURE_117:Customer-managed disk keys need a Disk Encryption Set plus Key Vault key rotation, which this stack does not own. OS disks are ephemeral and host encryption is on by default.
   name                = var.name
   location            = var.location
   resource_group_name = var.resource_group_name
@@ -187,6 +189,7 @@ resource "azurerm_kubernetes_cluster" "this" {
 }
 
 resource "azurerm_kubernetes_cluster_node_pool" "user" {
+  #checkov:skip=CKV_AZURE_168:max_pods comes from var.user_node_pools, whose validation enforces 50-250 (default 110); checkov cannot resolve map-of-object attributes.
   for_each = local.user_node_pools
 
   name                    = each.key

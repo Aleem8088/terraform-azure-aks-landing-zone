@@ -93,7 +93,7 @@ Cluster access for people is Azure RBAC on the cluster, granted to the Entra gro
 | Log Analytics | 30 days, 2 GB/day cap | 90 days, no cap |
 | Hub peering / firewall egress | no | optional (`hub_peering`, `egress_firewall_private_ip`) |
 
-Both: CNI Overlay with Cilium, workload identity, Azure RBAC, local accounts off, Azure Policy add-on, Key Vault CSI driver, Image Cleaner, autoscaling on every pool, weekend/early-morning maintenance windows, control plane logs to Log Analytics.
+Both: CNI Overlay with Cilium, host encryption, ephemeral OS disks, workload identity, Azure RBAC, local accounts off, Azure Policy add-on, Key Vault CSI driver, Image Cleaner, autoscaling on every pool, weekend/early-morning maintenance windows, control plane logs to Log Analytics.
 
 ## Address plan
 

@@ -2,6 +2,7 @@ resource "azurerm_container_registry" "this" {
   #checkov:skip=CKV_AZURE_164:Content trust (trust_policy_enabled) was retired by Azure and removed in azurerm 5.0; image signing belongs in the build pipeline (Notation/Cosign) instead.
   #checkov:skip=CKV_AZURE_166:Quarantine blocks every pull until an external scanner releases the image. That needs a scanner integration this stack does not ship, so it is left off on purpose.
   #checkov:skip=CKV_AZURE_163:Vulnerability scanning is Microsoft Defender for Containers, a subscription-level plan, not a registry property.
+  #checkov:skip=CKV_AZURE_233:Zone redundancy is var.zone_redundancy_enabled (default true, on in prod). Dev turns it off because it uses the Standard SKU, where it is not available.
   name                          = var.name
   location                      = var.location
   resource_group_name           = var.resource_group_name

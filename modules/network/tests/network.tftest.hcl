@@ -91,7 +91,7 @@ run "hub_spoke_with_firewall_egress" {
   }
 
   assert {
-    condition     = azurerm_route_table.egress[0].route[0].next_hop_in_ip_address == "10.0.1.4" && azurerm_route_table.egress[0].route[0].address_prefix == "0.0.0.0/0"
+    condition     = one(azurerm_route_table.egress[0].route).next_hop_in_ip_address == "10.0.1.4" && one(azurerm_route_table.egress[0].route).address_prefix == "0.0.0.0/0"
     error_message = "Default route must point at the firewall."
   }
 
@@ -106,7 +106,7 @@ run "hub_spoke_with_firewall_egress" {
   }
 
   assert {
-    condition     = keys(azurerm_subnet_route_table_association.egress) == tolist(["snet-aks-nodes"])
+    condition     = toset(keys(azurerm_subnet_route_table_association.egress)) == toset(["snet-aks-nodes"])
     error_message = "Only subnets that opt in are routed through the firewall."
   }
 
