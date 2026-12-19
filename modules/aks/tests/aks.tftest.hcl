@@ -335,7 +335,7 @@ run "monitoring_without_workspace_is_rejected" {
     log_analytics_workspace_id = null
   }
 
-  expect_failures = [azurerm_kubernetes_cluster.this]
+  expect_failures = [var.log_analytics_workspace_id]
 }
 
 run "calico_uses_azure_data_plane" {

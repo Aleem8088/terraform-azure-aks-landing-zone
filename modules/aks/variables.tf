@@ -509,6 +509,18 @@ variable "log_analytics_workspace_id" {
   description = "Log Analytics workspace for control plane logs, Container Insights and Defender. Required when any of those are enabled."
   type        = string
   default     = null
+
+  validation {
+    condition = var.log_analytics_workspace_id != null || !(
+      var.container_insights_enabled || var.defender_enabled || length(var.control_plane_log_categories) > 0
+    )
+    error_message = "log_analytics_workspace_id is required when Container Insights, Defender or control plane logs are enabled."
+  }
+
+  validation {
+    condition     = var.log_analytics_workspace_id == null || can(regex("(?i)^/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft\\.OperationalInsights/workspaces/[^/]+$", var.log_analytics_workspace_id))
+    error_message = "log_analytics_workspace_id must be a Log Analytics workspace resource ID."
+  }
 }
 
 variable "control_plane_log_categories" {

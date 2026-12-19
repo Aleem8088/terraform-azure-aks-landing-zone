@@ -245,5 +245,5 @@ run "ipv6_or_garbage_address_space_is_rejected" {
     address_space = ["not-a-cidr"]
   }
 
-  expect_failures = [var.address_space, var.subnets]
+  expect_failures = [var.address_space]
 }

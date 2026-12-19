@@ -10,12 +10,11 @@ locals {
       node_taints = pool.priority == "Spot" ? distinct(concat(pool.node_taints, [local.spot_taint])) : pool.node_taints
     })
   }
-
-  monitoring_needed = var.container_insights_enabled || var.defender_enabled || length(var.control_plane_log_categories) > 0
 }
 
 resource "azurerm_kubernetes_cluster" "this" {
   #checkov:skip=CKV_AZURE_168:max_pods comes from var.system_node_pool, whose validation enforces 50-250 (default 110); checkov cannot resolve object attributes.
+  #checkov:skip=CKV_AZURE_226:os_disk_type comes from var.system_node_pool and defaults to Ephemeral (the envs keep the default); checkov cannot resolve object attributes.
   #checkov:skip=CKV_AZURE_117:Customer-managed disk keys need a Disk Encryption Set plus Key Vault key rotation, which this stack does not own. OS disks are ephemeral and host encryption is on by default.
   name                = var.name
   location            = var.location
@@ -180,11 +179,6 @@ resource "azurerm_kubernetes_cluster" "this" {
   lifecycle {
     # The autoscaler owns node counts after creation.
     ignore_changes = [default_node_pool[0].node_count]
-
-    precondition {
-      condition     = !local.monitoring_needed || var.log_analytics_workspace_id != null
-      error_message = "log_analytics_workspace_id is required when Container Insights, Defender or control plane logs are enabled."
-    }
   }
 }
 
