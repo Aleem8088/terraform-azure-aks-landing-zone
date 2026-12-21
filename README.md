@@ -4,6 +4,10 @@
 
 Terraform modules and two environment stacks (dev, prod) for a locked-down AKS platform on Azure: spoke network, Log Analytics, a private container registry, an RBAC-mode Key Vault, managed identities, and an AKS cluster with Entra ID only access, workload identity and CNI Overlay.
 
+![How terraform-azure-aks-landing-zone works: animated data flow](docs/img/how-it-works.svg)
+
+Read the full write-up: [docs/blog.md](docs/blog.md). For sharing, there is a GIF version at [docs/img/how-it-works.gif](docs/img/how-it-works.gif).
+
 > **Not applied to a real cloud.** I built this from scratch and have not run `terraform apply` against a subscription. All tests use a mocked provider, every ID in the repo is a placeholder, and the plan/apply workflows are skipped here because no Azure credentials are configured. What is verified, and how, is listed under [How it is tested](#how-it-is-tested).
 
 ## Why I built it
